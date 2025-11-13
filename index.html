@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع التفاعلي</title>
+    <style>
+        /* 1. إعدادات الصفحة الأساسية */
+        body {
+            margin: 0;
+            padding: 0;
+            /* خلفية سوداء داكنة مع تدرج (Gradient) */
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            height: 100vh; /* ارتفاع الصفحة بالكامل */
+            display: flex; /* تمركز العناصر باستخدام Flexbox */
+            justify-content: center; /* تمركز أفقي */
+            align-items: center; /* تمركز رأسي */
+            overflow: hidden; /* منع ظهور شريط التمرير */
+            direction: rtl; /* جعل النص من اليمين لليسار */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* خط حديث */
+        }
+
+        /* 2. حاوية الزر */
+        #button-container {
+            text-align: center; /* تمركز الزر */
+        }
+
+        /* 3. الزر نفسه */
+        #trigger-button {
+            font-size: 26px; /* حجم النص */
+            padding: 20px 40px; /* مساحة داخلية */
+            cursor: pointer; /* شكل المؤشر عند المرور */
+            /* لون الزر ك-gradient */
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white; /* لون النص */
+            border: none; /* إزالة الحواف */
+            border-radius: 50px; /* جعل الزر داير */
+            transition: all 0.3s ease; /* تأثير انتقال ناعم عند التغيير */
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4); /* ظل خفيف */
+            font-weight: bold; /* جعل النص عريض */
+        }
+
+        /* 4. تأثير عند مرور الماوس على الزر */
+        #trigger-button:hover {
+            transform: scale(1.05); /* تكبير بسيط */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5); /* ظل أقوى */
+            background: linear-gradient(to right, #43A047, #1B5E20); /* تغيير لون */
+        }
+
+        /* 5. تأثير عند ضغط الزر */
+        #trigger-button:active {
+            transform: scale(0.98); /* تقليل الحجم قليلًا */
+        }
+
+        /* 6. إعدادات الإيموجي */
+        .emoji {
+            position: absolute; /* مكان الإيموجي مستقل عن باقي العناصر */
+            font-size: 40px; /* حجم الإيموجي */
+            user-select: none; /* منع اختيار النص عند النقر */
+            pointer-events: none; /* منع التفاعل مع الإيموجي */
+            z-index: 10; /* يظهر فوق باقي العناصر */
+            animation: fall linear forwards; /* تطبيق الحركة */
+        }
+
+        /* 7. تعريف حركة "السقوط" */
+        @keyframes fall {
+            to {
+                /* يتحرك لأسفل (100vh = ارتفاع الشاشة) */
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0; /* يختفي في النهاية */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="button-container">
+        <button id="trigger-button">اضغط للنزول بالمدلع</button>
+    </div>
+
+    <!-- عنصر صوت لتشغيل الملف الصوتي -->
+    <!-- ملاحظة: الملف لازم يكون موجود في نفس المجلد أو في المسار الصحيح -->
+    <audio id="mySound" src="enzl.mp3" preload="auto"></audio>
+
+    <script>
+        // 1. استدعاء العناصر من HTML
+        const button = document.getElementById('trigger-button');
+        const sound = document.getElementById('mySound');
+
+        // 2. ربط حدث النقر على الزر
+        button.addEventListener('click', function() {
+            // 3. تشغيل الصوت (إذا وُجد وسُمح بالتشغيل)
+            sound.currentTime = 0; // تأكد من أن الصوت يبدأ من البداية
+            sound.play().catch(e => console.log("فشل تشغيل الصوت:", e));
+
+            // 4. إنشاء 20 إيموجي
+            for (let i = 0; i < 20; i++) {
+                createEmoji();
+            }
+        });
+
+        // 5. دالة إنشاء الإيموجي
+        function createEmoji() {
+            // أ. إنشاء عنصر div جديد
+            const emoji = document.createElement('div');
+            // ب. إضافة كلاس CSS علشان يظهر الشكل والحركة
+            emoji.classList.add('emoji');
+            // ج. وضع الإيموجي داخل العنصر (🥰)
+            emoji.innerHTML = '🥰';
+
+            // د. تحديد موضع ظهور العنصر (عشوائي على محور X)
+            const startX = Math.random() * window.innerWidth;
+            emoji.style.left = startX + 'px';
+            emoji.style.top = '-50px'; // يظهر من أعلى الشاشة
+
+            // ه. تحديد مدة الحركة عشوائيًا (بين 3 و 6 ثواني)
+            const duration = Math.random() * 3 + 3;
+            emoji.style.animationDuration = duration + 's';
+
+            // و. إضافة العنصر للصفحة
+            document.body.appendChild(emoji);
+
+            // ز. حذف العنصر بعد انتهاء الحركة (لعدم تراكم العناصر)
+            setTimeout(() => {
+                emoji.remove();
+            }, duration * 1000);
+        }
+    </script>
+
+</body>
+</html>
